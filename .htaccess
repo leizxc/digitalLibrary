@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Keep legacy project-root URLs working when the repository root is the web root.
+RewriteRule ^$ public/index.php [L]
+RewriteRule ^(about|add_book|admin|ai_logic|approve_reservation|borrowedbooksform|DigitalLibrary|getBookDetails|homeprofandstud|index|info|librarian|profile|read|register|reservation|searchbarlogic|update|update_profile)\.php$ public/$1.php [L]
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+RewriteRule ^uploads/(.*)$ public/uploads/$1 [L]
+RewriteRule ^qrcodes/(.*)$ public/qrcodes/$1 [L]
+
+# Application source and dependencies are not direct web routes.
+RewriteRule ^(backend|frontend|vendor|\.git|\.qodo)(/|$) - [F,L]
+
+<FilesMatch "^(composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>

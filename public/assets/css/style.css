@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+:root {
+    --color-background: #f0f0f0;
+    --color-text: #333;
+    --color-border: #ccc;
+    --color-placeholder: #ccc;
+    --color-primary: #5145cd;
+    --color-primary-hover: #3932a8;
+    --color-link: #4940b8;
+    --color-divider: #ddd;
+    --color-social-hover: #f0f0f0;
+    --color-floating-label: #5f6368;
+    --color-white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    background: radial-gradient(ellipse at 15% 10%, #e7e9ff 0, transparent 42%),
+                radial-gradient(ellipse at 90% 90%, #e4f1ff 0, transparent 38%), #f5f6fc;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.form-container {
+    position: relative;
+    background-color: var(--color-white);
+    padding: 34px 40px 38px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12),
+                0 8px 18px -10px rgba(51, 65, 110, 0.12);
+}
+
+/* Compact brand lockup sits above the form content. */
+.brand-lockup {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    color: #24234f;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: #fff;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7048d8, #315fd2);
+    box-shadow: 0 5px 12px rgba(81, 69, 205, 0.24);
+}
+
+.brand-icon svg { width: 23px; height: 23px; }
+
+.form-header {
+    position: relative;
+    z-index: 1;
+}
+
+.form-header p {
+    color: #64708a;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.form-header h1 {
+    font-size: 32px;
+}
+
+.form-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.input-group {
+    position: relative;
+    display: block;
+}
+
+.input-field,
+select {
+    height: 48px; /* mas spacious */
+    padding-inline: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    width: 100%;
+    outline: none;
+    font-size: 16px; /* mas malinaw na text */
+}
+
+#password, #signup-password {
+    padding-right: 52px; /* reserve room for the password toggle */
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none;
+}
+
+.floating-label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--color-placeholder);
+    background-color: var(--color-white);
+    padding-inline: 6px;
+    transition: all .3s ease;
+    pointer-events: none;
+}
+
+.input-field:focus ~ .floating-label,
+.input-field:not(:placeholder-shown) ~ .floating-label {
+    top: -8px;
+    left: 8px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--color-primary);
+}
+
+.input-field:focus {
+    border-color: #4F46E5;
+    border-width: 1px;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.07);
+}
+
+.input-field:not(:focus):not(:placeholder-shown) ~ .floating-label {
+    color: var(--color-floating-label);
+}
+
+.eye-icon {
+    position: absolute;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
+    color: #7b8498;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.eye-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #7b8498;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.18s ease;
+}
+
+.eye-icon:hover svg,
+.eye-icon:focus-visible svg {
+    stroke: #4F46E5;
+}
+
+.eye-icon:hover {
+    background-color: rgba(79, 70, 229, 0.06);
+}
+
+/* Remove legacy input bottom spacing so the toggle centers on the field itself. */
+.input-group .input-field {
+    margin-bottom: 0;
+}
+
+.checkbox-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.form-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding-inline: 8px;
+}
+
+.form-btn--submit {
+    background: linear-gradient(110deg, #6848d7 0%, #365fd2 100%);
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 16px rgba(74, 69, 190, 0.22);
+    width: 100%;
+}
+
+.form-btn--submit:hover {
+    background: linear-gradient(110deg, #583bc4 0%, #294ebc 100%);
+    box-shadow: 0 10px 20px rgba(74, 69, 190, 0.28);
+    transform: translateY(-1px);
+}
+
+.form-btn--submit:focus-visible,
+.form-link:focus-visible {
+    outline: 3px solid rgba(101, 88, 216, 0.35);
+    outline-offset: 3px;
+}
+
+.eye-icon:focus-visible {
+    outline: 2px solid rgba(79, 70, 229, 0.2);
+    outline-offset: 1px;
+}
+
+.form-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.form-link {
+    color: var(--color-link);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.form-link:hover {
+    color: #322b91;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.form-blob {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: 0;
+    right: 0;
+    z-index: 0;
+}
+
+.blob-image {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.5) translateX(100px) rotate(250deg);
+}
+
+.blob-image--2 {
+    top: -170px;
+    right: -150px;
+    animation: welcomeIn 1.2s ease-in-out 0.06s forwards;
+    --final-opacity: 0.6;
+}
+
+.blob-image--1 {
+    top: -160px;
+    right: -150px;
+    animation: welcomeIn 1.2s ease-in-out 0.3s forwards;
+    --final-opacity: 1;
+}
+
+.blob-image--3 {
+    top: -160px;
+    right: -150px;
+    animation: welcomeIn 1.2s ease-in-out 0.9s forwards;
+    --final-opacity: 0.6;
+}
+
+@keyframes welcomeIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateX(100px) rotate(180deg);
+    }
+    60% {
+        opacity: calc(var(--final-opacity) * 0.8);
+        transform: scale(1.1) translateX(-10px) rotate(200deg);
+    }
+    100% {
+        opacity: calc(var(--final-opacity));
+        transform: scale(1) translateX(0px) rotate(205deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        max-width: 95%;
+        padding: 60px 30px;
+    }
+}
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 14px;
+    color: #8b93a6;
+    font-size: 12px;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e7e9f0;
+}
+
+.form-socials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.social-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    border: 1px solid #e0e3ed;
+    border-radius: 9px;
+    background: #fff;
+    color: #343a4b;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.social-btn:hover {
+    border-color: #c5c9d9;
+    background-color: #f8f9fc;
+}
+
+.social-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+@media (max-width: 360px) {
+    .form-socials { grid-template-columns: 1fr; }
+}
+.error-box{
+    background-color: #ff4d4f;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    animation: fadeOut 4s forwards;
+}
+
+.success-box{
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    text-align: center;
+    animation: fadeOut 4s forwards;
+}
+
+@keyframes fadeOut{
+    0% {opacity: 1;}
+    80% {opacity: 1;}
+    100%{opacity: 0; display: none;}
+}
+
+/* Keep compact floating labels and consistent focus treatment across forms. */
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"],
+.input-group select,
+.input-group input[type="file"] {
+    border-color: #d7dbea;
+    border-radius: 9px;
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group input[type="file"]:focus {
+    border-color: #4F46E5;
+    border-width: 1px;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.07);
+}
+
+/* Override legacy generic label rule while preserving floating-label behavior. */
+.form-container .floating-label {
+    display: block;
+    margin: 0;
+    font-size: 14px;
+}
+
+@media (max-width: 520px) {
+    .container { padding: 16px; }
+    .form-container { max-width: 100%; padding: 28px 22px; }
+    .brand-lockup { margin-bottom: 24px; }
+}
