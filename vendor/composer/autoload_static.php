@@ -23,20 +23,11 @@ class ComposerStaticInit532eabe61b40540a5a2bdf76e53cdfa9
         array (
             'Psr\\Log\\' => 8,
             'Psr\\Http\\Message\\' => 17,
-            'Psr\\Http\\Client\\' => 16,
             'Psr\\Container\\' => 14,
         ),
         'N' =>
         array (
             'Nyholm\\Psr7\\' => 12,
-        ),
-        'H' =>
-        array (
-            'Http\\Discovery\\' => 15,
-        ),
-        'G' =>
-        array (
-            'GeminiAPI\\' => 10,
         ),
     );
 
@@ -66,10 +57,6 @@ class ComposerStaticInit532eabe61b40540a5a2bdf76e53cdfa9
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/psr/http-client/src',
-        ),
         'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
@@ -77,14 +64,6 @@ class ComposerStaticInit532eabe61b40540a5a2bdf76e53cdfa9
         'Nyholm\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7/src',
-        ),
-        'Http\\Discovery\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/php-http/discovery/src',
-        ),
-        'GeminiAPI\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/gemini-api-php/client/src',
         ),
     );
 

@@ -1,5 +1,28 @@
-.reader-container { max-width: 900px; margin: 2rem auto; padding: 1.5rem; color: #1f2937; background: #fff; border-radius: 12px; box-shadow: 0 8px 28px rgba(15, 23, 42, .08); }
-.reader-container h2 { margin-top: 0; }
-.reader-container iframe { display: block; border: 0; border-radius: 8px; }
-.story-text { line-height: 1.8; white-space: normal; overflow-wrap: anywhere; }
-.no-file { padding: 1rem; color: #475569; background: #f1f5f9; border-radius: 8px; }
+.reader-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  color: #1f2937;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+.reader-container h2 {
+  margin-top: 0;
+}
+.reader-container iframe {
+  display: block;
+  border: 0;
+  border-radius: 8px;
+}
+.story-text {
+  line-height: 1.8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.no-file {
+  padding: 1rem;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 8px;
+}

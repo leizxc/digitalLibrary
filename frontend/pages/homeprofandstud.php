@@ -38,15 +38,16 @@ if(isset($_SESSION['userid'])){
     <meta charset="UTF-8"> <!-- FIXED -->
     <title>Homepage</title>
     <link rel="stylesheet" href="assets/css/style1.css">
+    <link rel="stylesheet" href="assets/css/homeprofandstud.css?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-    <body>
-       <nav class="navbar">
+    <body class="library-home logged-library">
+       <nav class="navbar" aria-label="Main navigation">
         <div class="navbar-container">
-            <a href="homeprofandstud.php" class="navbar-logo">Library</a>
+            <a href="homeprofandstud.php" class="navbar-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.1 6.2-.7 9 1.1 2.8-1.8 5.8-2.2 9-1.1v13c-3.2-1.1-6.2-.7-9 1.1-2.8-1.8-5.8-2.2-9-1.1zM12 6.6v13"/></svg><span>Library</span></a>
             <div class="search-boxx">
-                <input type="text" name="search" id="srch" placeholder="Search a Book">
-                <button type="submit"><i class="fa fa-search"></i></button>
+                <input type="search" name="search" id="srch" placeholder="Search a Book" aria-label="Search a book">
+                <button type="submit" aria-label="Search"><i class="fa fa-search"></i></button>
                 <div id="search-results"></div>
             </div>
             <button class="navbar-toggle">
@@ -57,9 +58,10 @@ if(isset($_SESSION['userid'])){
             <ul class="navbar-menu">
                 <li><a href="homeprofandstud.php" class="active">Home</a></li>
                 <li><a href="reservation.php">Reservation</a></li>
-                <li><a href="borrowedbooksform.php">BorrowedBooksform</a></li>
+                <li><a href="borrowedbooksform.php">Borrowed Books</a></li>
                 <li><a href="profile.php">Profile</a></li>
             </ul>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.6 8.6 0 1 0 20.5 15.3Z"/></svg></button>
             <div class="profile-dropdown">
                 <button class="profile-btn">
                     <img src="<?php echo !empty($userData['profile_img']) ? 'uploads/' . $userData['profile_img'] : 'assets/images/people.png' ?>"  alt="Profile" class="profile-img">
@@ -76,15 +78,10 @@ if(isset($_SESSION['userid'])){
         </div>
        </nav>
 
-       <!-- HERO SECTION -->
-<section style="text-align:center; padding:60px;">
-    <h1>Explore Books Anytime, Anywhere</h1>
-    <p>Search, reserve, and access library resources online.</p>
-</section>
-
 <!-- BOOK PREVIEW -->
-<section class="library">
-    <h2>Available Books</h2>
+<main>
+<section class="library" aria-labelledby="available-books-heading">
+    <h2 id="available-books-heading">Available Books</h2>
 
     <div class="books">
     <?php
@@ -95,12 +92,13 @@ if(isset($_SESSION['userid'])){
         ?>
 
         <div class="book-card" data-id="<?php echo $row['id']; ?>">
-            <img src="uploads/<?php echo $row['image']; ?>" alt="Book Image">
-            <h2><?php echo $row ['id']; ?></h2>
-            <h3><?php echo $row ['title']; ?></h3>
-            <p>Author: <?php echo $row['author'];?></p>
-            <p>Status: <?php echo $row['status'];?></p>
-            <p>Book status: <?php echo $row['bookstat'];?></p>
+            <img src="uploads/<?php echo rawurlencode($row['image']); ?>" alt="Cover of <?php echo htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8'); ?>">
+            <h3><?php echo htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+            <p class="book-author">By <?php echo htmlspecialchars($row['author'], ENT_QUOTES, 'UTF-8'); ?></p>
+            <div class="book-badges">
+                <span class="availability-badge <?php echo strtolower($row['status']) === 'available' ? 'is-available' : 'is-unavailable'; ?>"><?php echo htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8'); ?></span>
+                <span class="format-badge"><?php echo htmlspecialchars($row['bookstat'], ENT_QUOTES, 'UTF-8'); ?></span>
+            </div>
 
            <?php 
            // kung may hardcopy lalabas yung reserve nbutton
@@ -116,6 +114,7 @@ if(isset($_SESSION['userid'])){
         </div>
    <?php } ?>
 </section>
+</main>
 <div id="bookModal" class="modal">
     <div class="modal-content1">
         <span id="closeModal" style="cursor: pointer; float:right">&times;</span>
@@ -129,28 +128,6 @@ if(isset($_SESSION['userid'])){
     </div>
 </div>
 
-<!-- Floating AI Chat Button -->
-<!-- Floating AI Chat Button -->
-<div id="ai-chat-container">
-    <button id="ai-chat-toggle" class="ai-chat-toggle">
-        <i class="fa fa-robot"></i>
-    </button>
-    
-    <div id="ai-chat-window">
-        <div class="ai-font">
-            <span><i class="fa fa-microchip"></i> Library AI Assistant</span>
-            <span id="close-chat" style="cursor: pointer; font-size: 24px;">×</span>
-        </div>
-        <div id="ai-messages"></div>
-        <div class="ai-input-area">
-            <input type="text" id="ai-input" placeholder="Ask me something..." class="ai-input">
-            <button id="ai-send" class="ai-send">
-                <i class="fa fa-paper-plane"></i>
-            </button>
-        </div>
-    </div>
-</div>
-
 </body>
 <script>
         const navbarToggle = document.querySelector('.navbar-toggle');
@@ -159,6 +136,15 @@ if(isset($_SESSION['userid'])){
         navbarToggle.addEventListener('click', () => {
             navbarToggle.classList.toggle('active');
             navbarMenu.classList.toggle('active');
+        });
+
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (localStorage.getItem('library-theme') === 'dark') document.body.classList.add('dark-mode');
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('library-theme', isDark ? 'dark' : 'light');
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
         });
 
                 //search bar logic
@@ -293,81 +279,6 @@ resultsBox.addEventListener('click', function(e) {
         });
     }
 });
-
-// AI Chat Logic
-const aiContainer = document.getElementById('ai-chat-container');
-const aiToggle = document.getElementById('ai-chat-toggle');
-const aiWindow = document.getElementById('ai-chat-window');
-const closeChat = document.getElementById('close-chat');
-const aiInput = document.getElementById('ai-input');
-const aiSend = document.getElementById('ai-send');
-const aiMessages = document.getElementById('ai-messages');
-
-// Initial greeting
-if (aiMessages.children.length === 0) {
-    const greeting = document.createElement('div');
-    greeting.className = 'message ai';
-    greeting.textContent = "Hello! I am your AI library assistant. How can I help you today?";
-    aiMessages.appendChild(greeting);
-}
-
-aiToggle.addEventListener('click', () => {
-    aiContainer.classList.toggle('active');
-    if (aiContainer.classList.contains('active')) {
-        aiInput.focus();
-    }
-});
-
-closeChat.addEventListener('click', () => {
-    aiContainer.classList.remove('active');
-});
-
-function appendMessage(role, text) {
-    const msgDiv = document.createElement('div');
-    msgDiv.className = `message ${role}`;
-    msgDiv.textContent = text;
-    aiMessages.appendChild(msgDiv);
-    aiMessages.scrollTop = aiMessages.scrollHeight;
-}
-
-aiSend.addEventListener('click', sendMessage);
-aiInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') sendMessage();
-});
-
-function sendMessage() {
-    const message = aiInput.value.trim();
-    if (!message) return;
-
-    appendMessage('user', message);
-    aiInput.value = '';
-    aiSend.disabled = true;
-
-    // Loading indicator
-    const loading = document.createElement('div');
-    loading.className = 'message ai';
-    loading.id = 'ai-loading';
-    loading.textContent = 'Thinking...';
-    aiMessages.appendChild(loading);
-    aiMessages.scrollTop = aiMessages.scrollHeight;
-
-    fetch('ai_logic.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'message=' + encodeURIComponent(message)
-    })
-    .then(res => res.text())
-    .then(data => {
-        document.getElementById('ai-loading').remove();
-        appendMessage('ai', data || "Sorry, I couldn't process that.");
-        aiSend.disabled = false;
-    })
-    .catch(() => {
-        document.getElementById('ai-loading').remove();
-        appendMessage('ai', "Connection error. Please try again.");
-        aiSend.disabled = false;
-    });
-}
 
     </script>
 </html>

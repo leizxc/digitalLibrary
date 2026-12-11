@@ -17,13 +17,13 @@ $con = connection();
     <title>Homepage</title>
     <link rel="stylesheet" href="./assets/css/style1.css">
 </head>
-    <body>
+    <body class="library-home homepage">
        <nav class="navbar">
         <div class="navbar-container">
-            <a href="index.php" class="navbar-logo">Library</a>
+            <a href="index.php" class="navbar-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.1 6.2-.7 9 1.1v13c-2.8-1.8-5.8-2.2-9-1.1zM12 6.6c2.8-1.8 5.8-2.2 9-1.1v13c-3.2-1.1-6.2-.7-9 1.1zM12 6.6v13"/></svg><span>Library</span></a>
             <div class="search-boxx">
                 <input type="text" name="search" id="srch" placeholder="Search a Book">
-                <button type="submit"><i class="fa fa-search"></i></button>
+                <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
                 <div id="search-results"></div>
             </div>
             <button class="navbar-toggle">
@@ -32,12 +32,12 @@ $con = connection();
                 <span class="bar"></span>
             </button>
             <ul class="navbar-menu">
-                <li><a href="index.php" class="active">Home</a></li>
+                <li><a href="index.php">Home</a></li>
                 <li><a href="#reservation">Reservation</a></li>
-                <li><a href="#borrow">BorrowedBooksform</a></li>
-                <li><a href="DigitalLibrary.php">LogIn</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#borrow">Borrowed Books</a></li>
+                <li><a href="#about" class="active" aria-current="page">About</a></li>
             </ul>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="theme-icon-sun"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-icon-moon" d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.6 8.6 0 1 0 20.5 15.3Z"/></svg></button>
         </div>
        </nav>
 
@@ -85,6 +85,18 @@ $con = connection();
 
 </body>
 <script>
+        const themeToggle = document.querySelector('.theme-toggle');
+        const syncTheme = () => {
+            const isDark = localStorage.getItem('library-theme') === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+        };
+        syncTheme();
+        themeToggle.addEventListener('click', () => {
+            localStorage.setItem('library-theme', document.body.classList.contains('dark-mode') ? 'light' : 'dark');
+            syncTheme();
+        });
         const navbarToggle = document.querySelector('.navbar-toggle');
         const navbarMenu = document.querySelector('.navbar-menu');
 

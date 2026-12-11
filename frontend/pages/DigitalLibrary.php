@@ -10,7 +10,7 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Library System</title>
-    <link rel="stylesheet" href="/public/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
     <script>
         function togglepassword(id, eyeIcon){
@@ -48,9 +48,9 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
 
         <!-- BLOBS -->
         <div class="form-blob">
-            <img src="/public/assets/images/blob.svg" class="blob-image blob-image--1" alt="">
-            <img src="/public/assets/images/blob.svg" class="blob-image blob-image--2" alt="">
-            <img src="/public/assets/images/blob.svg" class="blob-image blob-image--3" alt="">
+            <img src="assets/images/blob.svg" class="blob-image blob-image--1" alt="">
+            <img src="assets/images/blob.svg" class="blob-image blob-image--2" alt="">
+            <img src="assets/images/blob.svg" class="blob-image blob-image--3" alt="">
         </div>
 
         <!-- LOGIN FORM -->
@@ -98,11 +98,11 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
         <div class="form-divider"><span>or continue with</span></div>
         <div class="form-socials" aria-label="Other sign-in options">
             <button type="button" class="social-btn" aria-label="Google sign in">
-                <img src="/public/assets/images/google.svg" alt="">
+                <img src="assets/images/google.svg" alt="">
                 <span>Google</span>
             </button>
             <button type="button" class="social-btn" aria-label="Facebook sign in">
-                <img src="/public/assets/images/facebook.svg" alt="">
+                <img src="assets/images/facebook.svg" alt="">
                 <span>Facebook</span>
             </button>
         </div>
@@ -120,8 +120,8 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
         <div id="signup-form" style="display:none;">
             <div class="form-header">
 
-                <p>Create your account</p>
-                <h1>Sign Up</h1>
+                <p>Create your account to get started</p>
+                <h1>Create Account</h1>
 
                   <?php if(isset($_SESSION['signup_error'])): ?>
                     <div class="error-box">
@@ -142,7 +142,8 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
                 <?php endif; ?>
             </div>
 
-           <form class="form-box" action="register.php" method="POST" enctype="multipart/form-data" autocomplete="off">
+           <form id="signupForm" class="form-box signup-form" action="register.php" method="POST" autocomplete="off">
+                <input type="hidden" name="role" value="student">
 
                 <div class="input-group">
                     <input type="text" name="fname" class="input-field" placeholder=" " required>
@@ -150,8 +151,8 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
                 </div>
 
                 <div class="input-group">
-                    <input type="text" name="mname" class="input-field" placeholder=" " required>
-                    <label class="floating-label">Middle Name</label>
+                    <input type="text" name="mname" class="input-field" placeholder=" ">
+                    <label class="floating-label">Middle Name <span>(Optional)</span></label>
                 </div>
 
                 <div class="input-group">
@@ -164,34 +165,34 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
                     <label class="floating-label">Email Address</label>
                 </div>
                 <div class="input-group">
-    <select name="role" id="role" onchange="toggleTeacherUpload()">
-        <option value="">--Select Role---</option>
-        <option value="student">Student</option>
-        <option value="teacher">Teacher</option>
-    </select>
-</div>
-
-<div class="input-group" id="teacher-upload" style="display:none;">
-    <label>Upload Teacher ID</label>
-    <input type="file" name="teacher_id" accept="image/*">
-</div>
-
-                <div class="input-group">
-                    <input type="password" id="signup-password" name="password" class="input-field" placeholder=" " required autocomplete="new-password">
+                    <input type="password" id="signup-password" name="password" class="input-field" placeholder=" " required minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9\W]).{8,}" autocomplete="new-password" aria-describedby="password-requirements">
                     <label class="floating-label">Password</label>
 
                     <button type="button" class="eye-icon" aria-label="Show password" aria-pressed="false" aria-controls="signup-password" onclick="togglepassword('signup-password', this)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
                 </div>
 
+                <ul class="password-requirements" id="password-requirements" aria-label="Password requirements">
+                    <li data-requirement="length"><span aria-hidden="true">○</span> At least 8 characters</li>
+                    <li data-requirement="upper"><span aria-hidden="true">○</span> One uppercase letter</li>
+                    <li data-requirement="lower"><span aria-hidden="true">○</span> One lowercase letter</li>
+                    <li data-requirement="number-special"><span aria-hidden="true">○</span> One number or special character</li>
+                </ul>
+
+                <div class="input-group">
+                    <input type="password" id="confirm-password" class="input-field" placeholder=" " required autocomplete="new-password" aria-describedby="password-match">
+                    <label class="floating-label">Confirm Password</label>
+                    <button type="button" class="eye-icon" aria-label="Show confirm password" aria-pressed="false" aria-controls="confirm-password" onclick="togglepassword('confirm-password', this)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+                </div>
+                <p id="password-match" class="password-match" aria-live="polite"></p>
+
                 <button type="submit" class="form-btn form-btn--submit" name="signUp">
-                    Register
+                    Create Account
                 </button>
 
+                <div class="form-divider"><span>Already have an account?</span></div>
+
                 <div class="form-bottom">
-                    <p>
-                        Already have an account?
-                        <a href="#" class="form-link" onclick="showForm('login')">Sign In</a>
-                    </p>
+                    <a href="#" class="form-link" onclick="showForm('login'); return false;">Sign In</a>
                 </div>
 
             </form>
@@ -220,11 +221,43 @@ include dirname(__DIR__, 2) . '/backend/config/database.php';
     <?php endif; ?>
 
     <script>
-        function toggleTeacherUpload(){
-        const roleSelect = document.getElementById("role");
-        const teacherUpload = document.getElementById("teacher-upload");
-         teacherUpload.style.display = (roleSelect.value === "teacher") ? "block" : "none";
-}
+        (() => {
+            const password = document.getElementById('signup-password');
+            const confirmPassword = document.getElementById('confirm-password');
+            const matchMessage = document.getElementById('password-match');
+            const requirementChecks = {
+                length: value => value.length >= 8,
+                upper: value => /[A-Z]/.test(value),
+                lower: value => /[a-z]/.test(value),
+                'number-special': value => /[0-9]|[^A-Za-z0-9]/.test(value)
+            };
 
+            function updatePasswordFeedback() {
+                const value = password.value;
+                Object.entries(requirementChecks).forEach(([name, check]) => {
+                    const item = document.querySelector(`[data-requirement="${name}"]`);
+                    const passed = check(value);
+                    item.classList.toggle('is-met', passed);
+                    item.querySelector('span').textContent = passed ? '✓' : '○';
+                });
+
+                if (!confirmPassword.value) {
+                    matchMessage.textContent = '';
+                    matchMessage.className = 'password-match';
+                    confirmPassword.setCustomValidity('');
+                } else if (password.value === confirmPassword.value) {
+                    matchMessage.textContent = 'Passwords match';
+                    matchMessage.className = 'password-match is-match';
+                    confirmPassword.setCustomValidity('');
+                } else {
+                    matchMessage.textContent = 'Passwords do not match';
+                    matchMessage.className = 'password-match is-mismatch';
+                    confirmPassword.setCustomValidity('Passwords do not match');
+                }
+            }
+
+            password.addEventListener('input', updatePasswordFeedback);
+            confirmPassword.addEventListener('input', updatePasswordFeedback);
+        })();
     </script>
 </html>
