@@ -41,9 +41,74 @@ $con = connection();
         </div>
        </nav>
 
-       <div class="rules">
-        <h1>RULES ON BORROWING BOOKS</h1>
-        <hr>
+       <main class="about-content">
+        <header class="about-intro">
+            <span class="about-eyebrow">DIGITAL LIBRARY SYSTEM</span>
+            <h1>One library, easier access</h1>
+            <p>Explore the library online, find books, check availability, and manage borrowing from the devices you already use.</p>
+        </header>
+
+        <section class="about-platforms" aria-labelledby="about-platforms-title">
+            <div class="about-section-heading">
+                <h2 id="about-platforms-title">A flexible library experience</h2>
+                <p>Designed to make library resources easier to reach and manage.</p>
+            </div>
+            <div class="about-platform-grid">
+                <article class="about-platform-card">
+                    <span class="about-platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M2.5 8h19M6 6h.01M9 6h.01M12 6h.01"/><circle cx="14" cy="14" r="3.25"/><path d="m16.4 16.4 2.1 2.1"/></svg></span>
+                    <h3>Web Browser</h3>
+                    <p>Open the catalogue and library tools directly in a modern web browser.</p>
+                </article>
+                <article class="about-platform-card">
+                    <span class="about-platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-2 13.5h.01"/></svg></span>
+                    <h3>Mobile Access</h3>
+                    <p>Browse books and check their availability on a phone-sized screen.</p>
+                </article>
+                <article class="about-platform-card">
+                    <span class="about-platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="15" height="12" rx="2"/><path d="M7 20h5m-2.5-5V20"/><rect x="17.5" y="7" width="4.5" height="13" rx="1.2"/></svg></span>
+                    <h3>Tablet &amp; Desktop</h3>
+                    <p>Use a larger screen for comfortable browsing and library management.</p>
+                </article>
+                <article class="about-platform-card">
+                    <span class="about-platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14m0-14C10.5 5.7 8.5 5 6 5S2.5 5.7 2 6v13c.5-.3 1.5-1 4-1s4.5.7 6 2m0-13c1.5-1.3 3.5-2 6-2s3.5.7 4 1v13c-.5-.3-1.5-1-4-1s-4.5.7-6 2"/></svg></span>
+                    <h3>Book Catalogue</h3>
+                    <p>Search the collection and view useful book details in one place.</p>
+                </article>
+                <article class="about-platform-card">
+                    <span class="about-platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Z"/><path d="m9 11 2 2 4-4"/></svg></span>
+                    <h3>Reservations &amp; Borrowing</h3>
+                    <p>Check availability, place reservations, and keep track of borrowed books.</p>
+                </article>
+                <article class="about-platform-card">
+                    <span class="about-platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-5a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h5z"/><path d="M6 8h3m6 0h3"/></svg></span>
+                    <h3>Library Management</h3>
+                    <p>Library staff can maintain catalogue records and support member services.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-beta-banner" aria-labelledby="about-beta-title">
+            <span class="about-beta-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div>
+                <h2 id="about-beta-title">Currently in beta</h2>
+                <p>This system is available for testing and evaluation. We are looking for a client interested in purchasing and adapting it for their organization. Features may continue to change as feedback comes in.</p>
+            </div>
+        </section>
+
+        <section class="about-contact-card" aria-labelledby="about-contact-title">
+            <div>
+                <span class="about-eyebrow">DEVELOPED BY</span>
+                <h2 id="about-contact-title">Lei Librora</h2>
+                <p>Interested in the system or want to discuss a purchase? Get in touch.</p>
+            </div>
+            <div class="about-contact-links">
+                <a href="mailto:Leyooony1@gmail.com"><img src="assets/images/gmail-contact.svg" alt="" aria-hidden="true"><span>Leyooony1@gmail.com</span></a>
+                <a href="tel:+639318952628"><svg class="contact-icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.07 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.79a2 2 0 0 1-.45 2.11L8.04 9.89a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.57 2.79.69A2 2 0 0 1 22 16.92Z"/></svg><span>09318952628</span></a>
+                <a href="https://www.facebook.com/lei.librora.1" target="_blank" rel="noopener noreferrer"><img src="assets/images/facebook-contact.svg" alt="" aria-hidden="true"><span>Lei Librora</span></a>
+            </div>
+        </section>
+
+        <?php /* Borrowing policies are intentionally omitted from the About page.
 
         <section>
             <h2>1. Overdue, Replacement, and Other Charges</h2>
@@ -81,7 +146,8 @@ $con = connection();
             <h2>7. Lost or Damaged Books</h2>
             <p>Users are responsible for all costs associated with lost or damaged materials including overdue fines, handling, and other processing charges. Damaged or lost books must be reported at once and must be replaced within two (2) weeks from the date it was reported at the Administration Office. Failure to replace or pay for the book within the allotted time means suspension of borrowing privileges. If the book is found and returned within one month from the date of payment, the price paid for it is refunded but the corresponding fines will be charged. Payment for lost/damaged books is done at the Administration office.</p>
         </section>
-    </div>
+        */ ?>
+       </main>
 
 </body>
 <script>
